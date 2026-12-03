@@ -236,7 +236,7 @@ fun EditServiceScreen(nav: NavHostController, serviceId: String?, categoryId: St
 
             if (container == null) {
                 SecondaryButton(
-                    t("Pick a container (Docker, Komodo)", "Choisir un conteneur (Docker, Komodo)"), { picking = true }, Modifier.fillMaxWidth(),
+                    t("Pick a container (Docker, Komodo, Arcane)", "Choisir un conteneur (Docker, Komodo, Arcane)"), { picking = true }, Modifier.fillMaxWidth(),
                     icon = HIcons.Docker, height = 44.dp, radius = 12.dp, fontSize = 14,
                 )
             } else {

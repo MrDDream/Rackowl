@@ -151,7 +151,7 @@ fun DetailScreen(nav: NavHostController, id: String, onClose: (() -> Unit)? = nu
 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 config.categoryOf(id)?.let { Pill(it.name, c.textSecondary, c.selected) }
-                // Serveur qui héberge le conteneur (serveur Komodo, ou nom de la source Docker).
+                // Serveur qui héberge le conteneur (serveur Komodo, environnement Arcane, ou nom de la source Docker).
                 val server = ContainerControl.serverName(s, settings)
                 if (s.container != null && server != null) Pill(server, c.textSecondary, c.selected)
             }

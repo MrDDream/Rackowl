@@ -302,7 +302,7 @@ internal val widgetsA: List<Integration> = listOf(
 
 /** Widgets Homepage reconnus mais sans statistiques exploitables sans configuration spécifique. */
 internal val pingOnlyA: List<Pair<String, String>> = listOf(
-    "apcups" to "APC UPS", "arcane" to "Arcane", "azuredevops" to "Azure DevOps", "backrest" to "Backrest",
+    "apcups" to "APC UPS", "azuredevops" to "Azure DevOps", "backrest" to "Backrest",
     "booklore" to "BookLore", "bookorbit" to "BookOrbit", "checkmk" to "Checkmk", "cloudflared" to "Cloudflare Tunnel",
     "dockhand" to "Dockhand", "firefly" to "Firefly III",
 )

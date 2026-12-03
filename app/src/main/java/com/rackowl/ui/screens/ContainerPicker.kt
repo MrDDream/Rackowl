@@ -76,7 +76,7 @@ fun ContainerPicker(onDismiss: () -> Unit, onPick: (PickableContainer, PickHost,
     var result by remember { mutableStateOf<Containers.Result?>(null) }
     var hostKey by remember { mutableStateOf<String?>(null) }
     var editingIp by remember { mutableStateOf<PickHost?>(null) }
-    val hasSource = settings.sources.any { it.type == SourceType.DOCKER || it.type == SourceType.KOMODO }
+    val hasSource = settings.sources.any { it.type in Containers.CONTAINER_SOURCES }
 
     LaunchedEffect(Unit) {
         if (hasSource) result = Containers.hosts(app.http(), settings, Monitor::describe)
@@ -98,7 +98,7 @@ fun ContainerPicker(onDismiss: () -> Unit, onPick: (PickableContainer, PickHost,
 
             val r = result
             when {
-                !hasSource -> Message(t("No container source. Add a Docker or Komodo source in Settings › Sources.", "Aucune source de conteneurs. Ajoute une source Docker ou Komodo dans Réglages › Sources."))
+                !hasSource -> Message(t("No container source. Add a Docker, Komodo or Arcane source in Settings › Sources.", "Aucune source de conteneurs. Ajoute une source Docker, Komodo ou Arcane dans Réglages › Sources."))
                 r == null -> Message(t("Loading hosts…", "Chargement des hôtes…"))
                 host == null -> HostList(r, settings) { h ->
                     if (Containers.ipOf(h, settings) == null) editingIp = h
@@ -137,11 +137,18 @@ private fun HostList(r: Containers.Result, settings: com.rackowl.data.Settings, 
                     .padding(horizontal = 4.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                ServiceIcon(if (h.sourceType == SourceType.KOMODO) "komodo" else "docker", h.name, 28.dp)
+                ServiceIcon(
+                    when (h.sourceType) { SourceType.KOMODO -> "komodo"; SourceType.ARCANE -> "arcane"; else -> "docker" },
+                    h.name, 28.dp,
+                )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(h.name, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                     Text(
-                        (if (h.sourceType == SourceType.KOMODO) t("Komodo · ${h.sourceName}", "Komodo · ${h.sourceName}") else "Docker") +
+                        when (h.sourceType) {
+                            SourceType.KOMODO -> "Komodo · ${h.sourceName}"
+                            SourceType.ARCANE -> "Arcane · ${h.sourceName}"
+                            else -> "Docker"
+                        } +
                             " · ${h.containers.count { it.running }}/${h.containers.size} " + t("containers", "conteneurs"),
                         fontSize = 12.sp, color = c.muted,
                     )
