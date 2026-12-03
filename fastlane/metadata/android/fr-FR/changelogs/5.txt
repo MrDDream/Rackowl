@@ -1,0 +1,6 @@
+Rackowl 0.4.0
+
+- Nouvelle source Arcane (Réglages › Sources) : chaque environnement Arcane en ligne apparaît dans le choix de conteneur, comme les serveurs Komodo
+- Démarre, redémarre ou arrête les conteneurs gérés par Arcane, avec une confirmation
+- La tuile Arcane affiche maintenant des statistiques en direct : conteneurs et projets actifs, conteneurs en erreur, mises à jour disponibles et environnements en ligne
+- Compatible avec Arcane 3.x et les versions antérieures
