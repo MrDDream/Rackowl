@@ -133,7 +133,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow" data-i18n="hero.eyebrow">Version 0.3.1 · Android 8.0+</span>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Version 0.4.0 · Android 8.0+</span>
         <h1 data-i18n-html="hero.title">Your homelab,<br><em>in your pocket.</em></h1>
         <p class="lead" data-i18n="hero.lead">Rackowl keeps an eye on your self-hosted services: availability, live stats from every service’s API, container control, Docker logs and home-screen widgets. No server to install, no account to create.</p>
         <div class="cta">
@@ -148,7 +148,7 @@
         </div>
         <div class="facts">
           <span><b>156</b> <span data-i18n="facts.widgets">Homepage widgets</span></span>
-          <span><b>126</b> <span data-i18n="facts.stats">with live stats</span></span>
+          <span><b>127</b> <span data-i18n="facts.stats">with live stats</span></span>
           <span><b>0</b> <span data-i18n="facts.server">server to host</span></span>
         </div>
       </div>
@@ -182,7 +182,7 @@
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>
           <h3 data-i18n="f2.t">Container control</h3>
-          <p data-i18n="f2.d">Start, restart or stop a container through Docker or Komodo, with a confirmation so you don’t stop the wrong one.</p>
+          <p data-i18n="f2.d">Start, restart or stop a container through Docker, Komodo or Arcane, with a confirmation so you don’t stop the wrong one.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg>
@@ -214,7 +214,7 @@
       <p class="section-lead" data-i18n="int.lead">Every service widget from gethomepage.dev is in the catalogue, and you can import your existing services.yaml.</p>
       <div class="chips">
         <span>Sonarr</span><span>Radarr</span><span>Lidarr</span><span>Prowlarr</span><span>Jellyfin</span><span>Emby</span><span>Plex</span><span>Seerr</span>
-        <span>qBittorrent</span><span>Transmission</span><span>SABnzbd</span><span>Proxmox</span><span>Proxmox Backup Server</span><span>Portainer</span><span>Komodo</span>
+        <span>qBittorrent</span><span>Transmission</span><span>SABnzbd</span><span>Proxmox</span><span>Proxmox Backup Server</span><span>Portainer</span><span>Komodo</span><span>Arcane</span>
         <span>OpenMediaVault</span><span>TrueNAS</span><span>Synology</span><span>Unraid</span><span>Pi-hole</span><span>AdGuard Home</span><span>Technitium</span>
         <span>UniFi</span><span>OPNsense</span><span>pfSense</span><span>Traefik</span><span>Home Assistant</span><span>Immich</span><span>Nextcloud</span><span>Paperless-ngx</span>
         <span>Syncthing</span><span>Uptime Kuma</span><span>Grafana</span><span>Netdata</span><span>Glances</span><span>Scrutiny</span><span>Watchtower</span><span>wg-easy</span>
@@ -229,7 +229,7 @@
       <p class="section-lead" data-i18n="start.lead">No YAML required, but bring yours if you have it.</p>
       <div class="steps">
         <div class="step"><h3 data-i18n="s1.t">Install the APK</h3><p data-i18n="s1.d">Download it from the releases page and open it on your phone.</p></div>
-        <div class="step"><h3 data-i18n="s2.t">Add your sources</h3><p data-i18n="s2.d">Docker hosts, Komodo, Glances and Dozzle, as many as you have.</p></div>
+        <div class="step"><h3 data-i18n="s2.t">Add your sources</h3><p data-i18n="s2.d">Docker hosts, Komodo, Arcane, Glances and Dozzle, as many as you have.</p></div>
         <div class="step"><h3 data-i18n="s3.t">Add services</h3><p data-i18n="s3.d">By hand, from a container, or by importing your Homepage services.yaml.</p></div>
         <div class="step"><h3 data-i18n="s4.t">Pick your alerts</h3><p data-i18n="s4.d">Android, Gotify or ntfy, then forget about it until something breaks.</p></div>
       </div>
@@ -263,7 +263,7 @@
   // Français : l'anglais est déjà dans le HTML (langue par défaut).
   const FR = {
     "nav.screens": "Écrans", "nav.features": "Fonctionnalités", "nav.install": "Installer",
-    "hero.eyebrow": "Version 0.3.1 · Android 8.0+",
+    "hero.eyebrow": "Version 0.4.0 · Android 8.0+",
     "hero.title": "Ton homelab,<br><em>dans ta poche.</em>",
     "hero.lead": "Rackowl surveille tes services auto-hébergés : disponibilité, statistiques en direct depuis l’API de chaque service, pilotage des conteneurs, logs Docker et widgets d’écran d’accueil. Aucun serveur à installer, aucun compte à créer.",
     "cta.download": "Télécharger l’APK", "cta.source": "Code source",
@@ -276,7 +276,7 @@
     "features.title": "Pensé pour les homelabbers",
     "features.lead": "Tout ce que Homepage affiche dans ton navigateur, plus ce qu’un téléphone fait mieux : notifications, widgets et redémarrage rapide depuis le canapé.",
     "f1.t": "156 widgets Homepage", "f1.d": "Sonarr, Jellyfin, Proxmox, OpenMediaVault, Pi-hole, Komodo et tout le reste du catalogue. Tu choisis les infos affichées sur chaque tuile.",
-    "f2.t": "Pilotage des conteneurs", "f2.d": "Démarre, redémarre ou arrête un conteneur via Docker ou Komodo, avec une confirmation pour ne pas arrêter le mauvais.",
+    "f2.t": "Pilotage des conteneurs", "f2.d": "Démarre, redémarre ou arrête un conteneur via Docker, Komodo ou Arcane, avec une confirmation pour ne pas arrêter le mauvais.",
     "f3.t": "Des alertes utiles", "f3.d": "Pannes et retours en ligne via Android, Gotify ou ntfy. Dehors sans VPN ? Les services locaux se mettent en pause au lieu de te noyer d’alertes.",
     "f4.t": "Logs Docker en direct", "f4.d": "Suis n’importe quel conteneur via Dozzle, filtre par serveur, texte ou niveau, mets en pause et exporte.",
     "f5.t": "Ajout depuis un conteneur", "f5.d": "Choisis un hôte, puis un conteneur : nom, icône, intégration et URL sont remplis pour toi.",
@@ -286,7 +286,7 @@
     "int.more": "et plus de 120 autres",
     "start.title": "Prêt en quelques minutes", "start.lead": "Pas besoin de YAML, mais apporte le tien si tu en as.",
     "s1.t": "Installe l’APK", "s1.d": "Télécharge-le depuis la page des versions et ouvre-le sur ton téléphone.",
-    "s2.t": "Ajoute tes sources", "s2.d": "Hôtes Docker, Komodo, Glances et Dozzle, autant que tu en as.",
+    "s2.t": "Ajoute tes sources", "s2.d": "Hôtes Docker, Komodo, Arcane, Glances et Dozzle, autant que tu en as.",
     "s3.t": "Ajoute tes services", "s3.d": "À la main, depuis un conteneur, ou en important ton services.yaml Homepage.",
     "s4.t": "Choisis tes alertes", "s4.d": "Android, Gotify ou ntfy, puis oublie-le jusqu’à la prochaine panne.",
     "dl.title": "Installer Rackowl", "dl.lead": "Téléchargement gratuit pour Android 8.0 et plus récent. En anglais et en français.",

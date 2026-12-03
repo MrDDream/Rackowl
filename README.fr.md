@@ -43,8 +43,8 @@ Rackowl, c’est ça. Tout tourne sur ton téléphone : **aucun serveur à hébe
 
 | | |
 | --- | --- |
-| 🧩 **156 widgets Homepage** | Sonarr, Jellyfin, Proxmox, OpenMediaVault, Pi-hole, Komodo, TrueNAS, UniFi… dont 126 avec statistiques en direct. Tu choisis ce que chaque tuile affiche. |
-| 🐳 **Pilotage des conteneurs** | Ajoute un service directement depuis un conteneur Docker ou Komodo, puis démarre-le, redémarre-le ou arrête-le, avec une confirmation avant. |
+| 🧩 **156 widgets Homepage** | Sonarr, Jellyfin, Proxmox, OpenMediaVault, Pi-hole, Komodo, TrueNAS, UniFi… dont 127 avec statistiques en direct. Tu choisis ce que chaque tuile affiche. |
+| 🐳 **Pilotage des conteneurs** | Ajoute un service directement depuis un conteneur Docker, Komodo ou Arcane, puis démarre-le, redémarre-le ou arrête-le, avec une confirmation avant. |
 | 🔔 **Des alertes utiles** | Via Android, Gotify ou ntfy, seulement après plusieurs échecs si tu veux. Plages de maintenance, heures calmes et services critiques. Dehors sans VPN ? Les services locaux se mettent en pause au lieu de te spammer. |
 | 🩺 **Contrôles et diagnostic** | Contrôle HTTP, de port TCP (`tcp://hôte:port`) ou de texte attendu, disponibilité sur 24 h, 7 et 30 jours, et une vue de diagnostic qui montre chaque requête quand un widget reste vide. |
 | 📜 **Logs en direct** | Suis n’importe quel conteneur via Dozzle, filtré par serveur, texte ou niveau. |
@@ -57,7 +57,7 @@ Rackowl, c’est ça. Tout tourne sur ton téléphone : **aucun serveur à hébe
 ## 🚀 Démarrer
 
 1. **Télécharge** l’APK de la [dernière version](https://github.com/MrDDream/Rackowl/releases/latest) et ouvre-le sur ton téléphone (Android 8.0+). Pour recevoir les mises à jour automatiquement, ajoute le dépôt dans [Obtainium](https://github.com/ImranR98/Obtainium) ; Rackowl te prévient aussi lui-même quand une nouvelle version sort.
-2. **Réglages › Sources** : ajoute tes hôtes Docker, Komodo et Glances, autant que tu veux.
+2. **Réglages › Sources** : ajoute tes hôtes Docker, Komodo, Arcane et Glances, autant que tu veux.
 3. **Tableau de bord › +** : ajoute un service à la main ou choisis un conteneur. Rackowl détecte l’intégration ; saisis sa clé API et appuie sur **Tester**.
 4. **Réglages › Alertes** : choisis Android, Gotify ou ntfy. C’est tout.
 

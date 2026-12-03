@@ -1,0 +1,6 @@
+Rackowl 0.4.0
+
+- New Arcane source (Settings › Sources): every online Arcane environment shows up in the container picker, like Komodo servers
+- Start, restart or stop containers managed by Arcane, with a confirmation
+- The Arcane tile now shows live stats: running containers and projects, unhealthy containers, available updates and online environments
+- Works with Arcane 3.x and with older versions

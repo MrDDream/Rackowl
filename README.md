@@ -43,8 +43,8 @@ Rackowl is that. It runs entirely on your phone: **no server to host, no account
 
 | | |
 | --- | --- |
-| 🧩 **156 Homepage widgets** | Sonarr, Jellyfin, Proxmox, OpenMediaVault, Pi-hole, Komodo, TrueNAS, UniFi… 126 of them with live stats. You pick what each tile shows. |
-| 🐳 **Container control** | Add a service straight from a Docker or Komodo container, then start, restart or stop it, with a confirmation first. |
+| 🧩 **156 Homepage widgets** | Sonarr, Jellyfin, Proxmox, OpenMediaVault, Pi-hole, Komodo, TrueNAS, UniFi… 127 of them with live stats. You pick what each tile shows. |
+| 🐳 **Container control** | Add a service straight from a Docker, Komodo or Arcane container, then start, restart or stop it, with a confirmation first. |
 | 🔔 **Alerts that make sense** | Through Android, Gotify or ntfy, only after several failed checks if you want. Maintenance windows, quiet hours and critical services. Away from home without VPN? Local services pause instead of spamming you. |
 | 🩺 **Checks and diagnostics** | HTTP, TCP port (`tcp://host:port`) or expected-text checks, availability over 24 h, 7 and 30 days, and a diagnostic view that shows every request when a widget stays empty. |
 | 📜 **Live logs** | Follow any container through Dozzle, filtered by server, text or level. |
@@ -57,7 +57,7 @@ Rackowl is that. It runs entirely on your phone: **no server to host, no account
 ## 🚀 Get started
 
 1. **Download** the APK from the [latest release](https://github.com/MrDDream/Rackowl/releases/latest) and open it on your phone (Android 8.0+). To get updates automatically, add the repository to [Obtainium](https://github.com/ImranR98/Obtainium); Rackowl also tells you itself when a new version is out.
-2. **Settings › Sources**: add your Docker hosts, Komodo and Glances, as many as you like.
+2. **Settings › Sources**: add your Docker hosts, Komodo, Arcane and Glances, as many as you like.
 3. **Dashboard › +**: add a service by hand or pick a container. Rackowl detects the integration; enter its API key and hit **Test**.
 4. **Settings › Alerts**: choose Android, Gotify or ntfy. Done.
 

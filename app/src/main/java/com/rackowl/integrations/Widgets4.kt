@@ -6,6 +6,7 @@ import com.rackowl.data.fmtBytes
 import com.rackowl.data.fmtDec
 import com.rackowl.data.fmtDuration
 import com.rackowl.data.fmtPercent
+import com.rackowl.net.Arcane
 import com.rackowl.net.arr
 import com.rackowl.net.bool
 import com.rackowl.net.double
@@ -20,6 +21,22 @@ import java.time.LocalDate
 // ------------------------------------------------------------------ lot S → Z, et widgets Homepage déjà connus de Rackowl
 
 internal val widgetsD: List<Integration> = listOf(
+    W("arcane", "Arcane", { "Docker" }) {
+        // Somme de tous les environnements en ligne (Docker local + agents distants).
+        val envs = Arcane.environments(http, s.url, s.apiKey)
+        val online = envs.filter { it.online }
+        val containers = online.map { Arcane.counts(http, s.url, s.apiKey, it.id, "containers") }
+        val projects = online.mapNotNull { runCatching { Arcane.counts(http, s.url, s.apiKey, it.id, "projects") }.getOrNull() }
+        val unhealthy = containers.sumOf { it.unhealthy }
+        val updates = containers.sumOf { it.updates } + projects.sumOf { it.updates }
+        stats(
+            Stat("${containers.sumOf { it.running }} / ${containers.sumOf { it.total }}", t("Containers", "Conteneurs")),
+            Stat("${projects.sumOf { it.running }} / ${projects.sumOf { it.total }}", t("Projects", "Projets")),
+            num(unhealthy, "Unhealthy", "En erreur", downIfPositive(unhealthy)),
+            num(updates, "Updates", "Mises à jour", warnIfPositive(updates)),
+            Stat("${online.size} / ${envs.size}", t("Environments", "Environnements"), if (online.size < envs.size) Level.WARN else Level.NORMAL),
+        )
+    },
     W("komodo", "Komodo", { t("Deployment", "Déploiement") }, Auth.KEY_SECRET) {
         val h = mapOf("x-api-key" to s.apiKey, "x-api-secret" to s.password)
         val servers = post("/read/GetServersSummary", "{}", h)

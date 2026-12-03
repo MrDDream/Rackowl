@@ -66,6 +66,7 @@ import com.rackowl.integrations.GlancesClient
 import com.rackowl.monitor.Monitor
 import com.rackowl.net.Docker
 import com.rackowl.net.Dozzle
+import com.rackowl.net.Arcane
 import com.rackowl.net.Komodo
 import com.rackowl.ui.LocalApp
 import com.rackowl.ui.components.Divider
@@ -358,11 +359,13 @@ fun SettingsScreen(@Suppress("UNUSED_PARAMETER") nav: NavHostController) {
         val name = when (type) {
             SourceType.DOCKER -> "Docker" + if (n > 1) " $n" else ""
             SourceType.KOMODO -> "Komodo" + if (n > 1) " $n" else ""
+            SourceType.ARCANE -> "Arcane" + if (n > 1) " $n" else ""
             SourceType.GLANCES -> if (n == 1) t("Main server", "Serveur principal") else t("Server $n", "Serveur $n")
         }
         val url = when (type) {
             SourceType.DOCKER -> "tcp://192.168.1.20:2375"
             SourceType.KOMODO -> "http://192.168.1.20:9120"
+            SourceType.ARCANE -> "http://192.168.1.20:3552"
             SourceType.GLANCES -> "http://192.168.1.20:61208"
         }
         editing = SourceConfig(type = type, name = name, url = url) to true
@@ -483,6 +486,7 @@ private fun LanProbeDialog(s: Settings, services: List<com.rackowl.data.Service>
 private fun iconOf(type: SourceType) = when (type) {
     SourceType.DOCKER -> "docker"
     SourceType.KOMODO -> "komodo"
+    SourceType.ARCANE -> "arcane"
     SourceType.GLANCES -> "glances"
 }
 
@@ -493,6 +497,7 @@ private fun SourceChooser(onDismiss: () -> Unit, onPick: (SourceType) -> Unit) {
     val options = listOf(
         Triple(SourceType.DOCKER, "Docker", t("A host’s Docker API: containers, homepage.* labels, restart", "API Docker d’un hôte : conteneurs, labels homepage.*, redémarrage")),
         Triple(SourceType.KOMODO, "Komodo", t("Containers from every server in a Komodo", "Conteneurs de tous les serveurs d’un Komodo")),
+        Triple(SourceType.ARCANE, "Arcane", t("Containers from every Arcane environment", "Conteneurs de tous les environnements d’un Arcane")),
         Triple(SourceType.GLANCES, "Glances", t("A server’s CPU, RAM and disk", "CPU, RAM et disque d’un serveur")),
     )
     AlertDialog(
@@ -542,6 +547,10 @@ private suspend fun testSource(http: com.rackowl.net.Http, src: SourceConfig, fo
     )
     SourceType.GLANCES -> runCatching { GlancesClient.read(http, src.url, src.key, src.secret) }.fold(
         { true to t("CPU ${it.cpu?.toInt()}% · RAM ${it.mem?.toInt()}% · disk ${it.disk?.toInt()}%", "CPU ${it.cpu?.toInt()} % · RAM ${it.mem?.toInt()} % · disque ${it.disk?.toInt()} %") },
+        { false to Monitor.describe(it) },
+    )
+    SourceType.ARCANE -> runCatching { Arcane.summary(http, src.url, src.key) }.fold(
+        { true to it },
         { false to Monitor.describe(it) },
     )
     SourceType.KOMODO -> {
@@ -644,7 +653,7 @@ private fun NotifierRow(
     }
 }
 
-/** Configuration d'une source Docker, Komodo ou Glances, avec test et (Docker) synchronisation des labels. */
+/** Configuration d'une source Docker, Komodo, Arcane ou Glances, avec test et (Docker) synchronisation des labels. */
 @Composable
 private fun SourceConfigDialog(initial: SourceConfig, isNew: Boolean, onDismiss: () -> Unit, onSaved: () -> Unit) {
     val app = LocalApp.current
@@ -667,6 +676,7 @@ private fun SourceConfigDialog(initial: SourceConfig, isNew: Boolean, onDismiss:
     val (title, keyLabel, secretLabel) = when (initial.type) {
         SourceType.DOCKER -> Triple("Docker", null, null)
         SourceType.KOMODO -> Triple("Komodo", t("API key", "Clé API"), t("API secret", "Secret API"))
+        SourceType.ARCANE -> Triple("Arcane", t("API key", "Clé API"), null)
         SourceType.GLANCES -> Triple("Glances", t("Username (optional)", "Utilisateur (optionnel)"), t("Password", "Mot de passe"))
     }
 
@@ -680,8 +690,12 @@ private fun SourceConfigDialog(initial: SourceConfig, isNew: Boolean, onDismiss:
                 HField(name, { name = it }, bg = c.field, placeholder = "NAS")
                 FieldLabel("URL")
                 HField(url, { url = it; result = null }, mono = true, bg = c.field)
-                if (keyLabel != null) { FieldLabel(keyLabel); HField(key, { key = it; result = null }, bg = c.field, password = initial.type == SourceType.KOMODO) }
+                if (keyLabel != null) { FieldLabel(keyLabel); HField(key, { key = it; result = null }, bg = c.field, password = initial.type == SourceType.KOMODO || initial.type == SourceType.ARCANE) }
                 if (secretLabel != null) { FieldLabel(secretLabel); HField(secret, { secret = it; result = null }, bg = c.field, password = true) }
+                if (initial.type == SourceType.ARCANE) Text(
+                    t("Create the key in Arcane › System › API keys. Every online environment becomes a host in the container picker.", "Crée la clé dans Arcane › Système › Clés API. Chaque environnement en ligne devient un hôte dans le choix de conteneur."),
+                    fontSize = 12.sp, color = c.muted,
+                )
                 if (initial.type == SourceType.DOCKER) Text(
                     t("Docker API exposed over TCP (ideally through docker-socket-proxy). “Sync” adds containers with homepage.* labels to your dashboard.", "API Docker exposée en TCP (idéalement via docker-socket-proxy). « Synchroniser » ajoute au tableau de bord les conteneurs portant des labels homepage.*."),
                     fontSize = 12.sp, color = c.muted,

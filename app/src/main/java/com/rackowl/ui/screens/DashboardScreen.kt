@@ -603,7 +603,7 @@ private fun EmptyDashboard(nav: NavHostController) {
     ) {
         Text(t("Your dashboard is empty", "Ton tableau de bord est vide"), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         Text(
-            t("Add a service, import your Homepage config (services.yaml) or connect Docker or Komodo from Settings.", "Ajoute un service, importe ta config Homepage (services.yaml) ou branche la découverte Docker depuis les Réglages."),
+            t("Add a service, import your Homepage config (services.yaml) or connect Docker, Komodo or Arcane from Settings.", "Ajoute un service, importe ta config Homepage (services.yaml) ou branche Docker, Komodo ou Arcane depuis les Réglages."),
             fontSize = 13.sp, color = c.muted, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

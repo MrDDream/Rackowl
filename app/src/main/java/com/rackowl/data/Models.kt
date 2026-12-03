@@ -38,9 +38,9 @@ data class Service(
     val hidden: Boolean = false,
     /** Nom du conteneur Docker associé (découverte Docker / labels homepage.*). */
     val container: String? = null,
-    /** Source (Docker ou Komodo) qui héberge [container], pour le redémarrage. */
+    /** Source (Docker, Komodo ou Arcane) qui héberge [container], pour le redémarrage. */
     val containerSource: String? = null,
-    /** Serveur Komodo du conteneur (inutile pour une source Docker, qui est un seul hôte). */
+    /** Serveur Komodo ou environnement Arcane du conteneur (inutile pour une source Docker, qui est un seul hôte). */
     val containerHost: String? = null,
     val source: String = SOURCE_MANUAL,
 ) {
@@ -74,7 +74,7 @@ enum class Language { EN, FR }
 enum class CategoryNav { DOTS, PILLS, TABS, MENU }
 
 @Serializable
-enum class SourceType { DOCKER, KOMODO, GLANCES }
+enum class SourceType { DOCKER, KOMODO, GLANCES, ARCANE }
 
 /** Une source configurée dans Réglages › Sources (plusieurs par type possibles). */
 @Serializable
@@ -83,7 +83,7 @@ data class SourceConfig(
     val type: SourceType,
     val name: String,
     val url: String,
-    /** Komodo : clé API. Glances : utilisateur (optionnel). */
+    /** Komodo, Arcane : clé API. Glances : utilisateur (optionnel). */
     val key: String = "",
     /** Komodo : secret API. Glances : mot de passe (optionnel). */
     val secret: String = "",

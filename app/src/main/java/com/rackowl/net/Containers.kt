@@ -20,7 +20,7 @@ data class PickableContainer(
     val labels: Map<String, String>,
 )
 
-/** Un hôte Docker : une source Docker, ou un serveur d'une source Komodo. */
+/** Un hôte Docker : une source Docker, un serveur d'une source Komodo ou un environnement Arcane. */
 data class PickHost(
     /** Clé stable, utilisée pour mémoriser l'IP choisie (Settings.hostIps). */
     val key: String,
@@ -33,12 +33,15 @@ data class PickHost(
     val containers: List<PickableContainer>,
 )
 
-/** Rassemble, hôte par hôte, les conteneurs des sources Docker et Komodo configurées. */
+/** Rassemble, hôte par hôte, les conteneurs des sources Docker, Komodo et Arcane configurées. */
 object Containers {
+    /** Types de source qui exposent des conteneurs. */
+    val CONTAINER_SOURCES = setOf(SourceType.DOCKER, SourceType.KOMODO, SourceType.ARCANE)
+
     data class Result(val hosts: List<PickHost>, val errors: Map<String, String>)
 
     suspend fun hosts(http: Http, s: Settings, describe: (Throwable) -> String): Result = coroutineScope {
-        val sources = s.sources.filter { it.type == SourceType.DOCKER || it.type == SourceType.KOMODO }
+        val sources = s.sources.filter { it.type in CONTAINER_SOURCES }
         // Dozzle connaît l'IP locale de chaque hôte (agents) : elle sert de référence par nom d'hôte.
         val dozzleIps = async {
             if (s.dozzleUrl.isBlank()) emptyMap()
@@ -47,7 +50,14 @@ object Containers {
         }
         val results = sources.map { src ->
             async {
-                src to runCatching { if (src.type == SourceType.DOCKER) listOf(fromDocker(http, src)) else fromKomodo(http, src, dozzleIps.await()) }
+                src to runCatching {
+                    when (src.type) {
+                        SourceType.DOCKER -> listOf(fromDocker(http, src))
+                        SourceType.KOMODO -> fromKomodo(http, src, dozzleIps.await())
+                        SourceType.ARCANE -> fromArcane(http, src, dozzleIps.await())
+                        SourceType.GLANCES -> emptyList()
+                    }
+                }
             }
         }.awaitAll()
         val errors = results.mapNotNull { (src, r) -> r.exceptionOrNull()?.let { src.name to describe(it) } }.toMap()
@@ -138,6 +148,43 @@ object Containers {
         }
     }
 
+    /** Un hôte par environnement Arcane en ligne. */
+    internal suspend fun fromArcane(http: Http, src: SourceConfig, dozzleIps: Map<String, String>): List<PickHost> = coroutineScope {
+        val coreHost = hostOf(src.url)
+        Arcane.environments(http, src.url, src.key).filter { it.online }.map { env ->
+            async {
+                val list = Arcane.containers(http, src.url, src.key, env.id)
+                val api = hostOf(env.apiUrl)
+                // Priorité à une IP locale : le Manager pour l'environnement local, l'URL de l'agent,
+                // celle connue par Dozzle pour ce nom d'hôte ; l'IP publique en dernier recours.
+                val ip = coreHost.takeIf { env.id == Arcane.LOCAL_ID }
+                    ?: api?.takeIf(::isPrivateIp)
+                    ?: listOfNotNull(env.hostname, env.name).firstNotNullOfOrNull { dozzleIps[it.lowercase()] }?.takeIf(::isPrivateIp)
+                    ?: api?.takeIf { !isIp(it) }
+                    ?: env.publicIp?.let(::hostOf) ?: api
+                PickHost(
+                    key = "arcane:${src.id}:${env.name}",
+                    name = env.name,
+                    sourceId = src.id,
+                    sourceName = src.name,
+                    sourceType = SourceType.ARCANE,
+                    detectedIp = ip,
+                    containers = list.map { c ->
+                        PickableContainer(
+                            name = Arcane.nameOf(c),
+                            image = c["image"].str.orEmpty(),
+                            running = c["state"].str.equals("running", true),
+                            ports = c["ports"].arr.filter { it["type"].str != "udp" }
+                                .mapNotNull { p -> p["publicPort"].long?.takeIf { it > 0 }?.let { it.toInt() to (p["privatePort"].long?.toInt() ?: it.toInt()) } }
+                                .distinct(),
+                            labels = c["labels"].obj.mapValues { it.value.str.orEmpty() },
+                        )
+                    },
+                )
+            }
+        }.awaitAll()
+    }
+
     private val WEB_PORTS = listOf(80, 443, 8080, 8000, 3000, 5000, 8443, 9000, 8096, 8989, 7878, 8686, 9696, 32400, 5055, 8123, 2283, 3001, 5678)
 
     /** Port le plus probablement « web » parmi les ports publiés. */
@@ -174,7 +221,7 @@ object Containers {
             apiKey = l["homepage.widget.key"] ?: base?.apiKey.orEmpty(),
             container = c.name,
             containerSource = host.sourceId,
-            containerHost = host.name.takeIf { host.sourceType == SourceType.KOMODO },
+            containerHost = host.name.takeIf { host.sourceType == SourceType.KOMODO || host.sourceType == SourceType.ARCANE },
         )
     }
 }
